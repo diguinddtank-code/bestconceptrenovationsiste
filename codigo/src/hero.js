@@ -38,9 +38,11 @@ export async function hero({ reduced }) {
   const brush = document.getElementById('brush'), turn = document.getElementById('turn');
   const heroEl = scene.closest('.hero');
   let renderer;
-  try { renderer = new Renderer({ canvas: cv, dpr: Math.min(devicePixelRatio || 1, 2), alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!renderer.gl) return; }
+  try { renderer = new Renderer({ canvas: cv, dpr: 1, alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!renderer.gl) return; }
   catch (e) { return; }
   const gl = renderer.gl;
+  // teto de pixels: tela grande nao custa mais que uma media; em placa fraca, cai mais um pouco sozinho
+  let ease = 1; const dprOf = () => Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.1e6 / (innerWidth * innerHeight))) * ease;
   await document.fonts.load('40px Reenie').catch(() => {});
 
   // aberto direto do disco (file://) o WebGL nao aceita imagens soltas: usa a copia embutida
@@ -118,7 +120,7 @@ export async function hero({ reduced }) {
   async function resize() {
     const r = scene.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height);
     const p = innerWidth / innerHeight <= 1; const [b, a] = await load(p ? '-p' : '');
-    renderer.setSize(W, H); cv.style.width = cv.style.height = '';
+    renderer.dpr = dprOf(); renderer.setSize(W, H); cv.style.width = cv.style.height = '';
     if (P !== p) { tB.image = b; tA.image = a; tB.needsUpdate = tA.needsUpdate = true; P = p; }
     const s = Math.max(W / b.naturalWidth, H / b.naturalHeight), iw = b.naturalWidth * s, ih = b.naturalHeight * s;
     const ax = p ? .62 : .5, ay = p ? .8 : .3, ox = (iw - W) * ax; let oy = (ih - H) * ay;
@@ -161,9 +163,12 @@ export async function hero({ reduced }) {
 
   // ---- laco
   let wakeT = 2.5, rush = 0, rested = false, uw = 0, u = 0, row = -1, covering = false, seen = true, cur = 0, prevT = performance.now();
+  let slow = 0;
   function frame() {
-    const now = performance.now(), dt = Math.min(.12, (now - prevT) / 1000); prevT = now;
-    if (!seen || !rt) return; if (uw > 0) cover(dt);
+    const now = performance.now(), real = (now - prevT) / 1000, dt = Math.min(.12, real); prevT = now;
+    if (!seen || !rt) return;
+    if (wakeT > 0 && real < .25) { slow = Math.max(0, slow + (real > .027 ? 1 : -.6)); if (slow > 14 && ease > .55) { ease *= .72; slow = -20; renderer.dpr = dprOf(); renderer.setSize(W, H); cv.style.width = cv.style.height = ''; drawSign(P); } }
+    if (uw > 0) cover(dt);
     pos.r += (tr - pos.r) * Math.min(1, dt * 9); if (!busy) tr += (16 - tr) * Math.min(1, dt * 2.2); place();
     if (wakeT <= 0) { if (!rested) { rested = true; drawMark(1); } return; } wakeT -= dt; rested = false;
     drawMark(rush > 0 ? 1 : 1 - Math.exp(-dt * 2.3));

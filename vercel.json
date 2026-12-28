@@ -5,7 +5,26 @@
   "buildCommand": "",
   "outputDirectory": "site",
   "redirects": [
-    { "source": "/site", "destination": "/", "permanent": false },
-    { "source": "/site/(.*)", "destination": "/$1", "permanent": false }
+    {
+      "source": "/site",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/site/(.*)",
+      "destination": "/$1",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)\\.(webp|woff2)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }

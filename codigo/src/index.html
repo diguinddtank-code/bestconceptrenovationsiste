@@ -6,7 +6,7 @@
 <title>Best Concept Renovations | Remodeling contractor in San Antonio, TX</title>
 <meta name="description" content="Residential and commercial contractor in San Antonio, Texas. Kitchens, bathrooms, drywall, roofing, electric panels, decks and patios. Call 210-365-3666.">
 <meta name="theme-color" content="#8E161A">
-<link rel="icon" type="image/webp" href="assets/serra.webp">
+<link rel="icon" type="image/webp" href="assets/favicon.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fontes/anybody.woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.className='js'</script>
@@ -33,7 +33,7 @@
   <div class="scene" id="scene">
     <picture>
       <source media="(max-aspect-ratio: 1/1)" srcset="assets/hero-before-p.webp">
-      <img class="scene-base" src="assets/hero-before.webp" alt="A kitchen wall mid-renovation: bare drywall, exposed studs, insulation and capped pipes" fetchpriority="high">
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/hero-before-p.webp"><img class="scene-base" src="assets/hero-before.webp" alt="A kitchen wall mid-renovation: bare drywall, exposed studs, insulation and capped pipes" fetchpriority="high"></picture>
     </picture>
     <canvas id="paint" aria-hidden="true"></canvas>
     <div class="brand"><img src="assets/logo.webp" width="1000" height="533" alt="Best Concept Renovations"></div>
@@ -77,12 +77,12 @@
     </figure>
   </div>
   <div class="cut" id="cut">
-    <img class="cut-img" src="assets/fotos/banho-depois.webp" width="777" height="1140" alt="After: the finished shower with new tile, a pebble floor and the round window">
-    <img class="cut-img cut-before" src="assets/fotos/banho-antes.webp" width="777" height="1140" alt="Before: the shower gutted to the studs, water damage around the round window">
+    <img class="cut-img" src="assets/fotos/banho-depois.webp" width="777" height="1140" loading="lazy" alt="After: the finished shower with new tile, a pebble floor and the round window">
+    <img class="cut-img cut-before" src="assets/fotos/banho-antes.webp" width="777" height="1140" loading="lazy" alt="Before: the shower gutted to the studs, water damage around the round window">
     <span class="cut-tag cut-tag-b" aria-hidden="true">before</span>
     <span class="cut-tag cut-tag-a" aria-hidden="true">after</span>
     <canvas id="dust" aria-hidden="true"></canvas>
-    <div class="blade" id="blade"><img src="assets/serra.webp" width="720" height="720" alt="" draggable="false"></div>
+    <div class="blade" id="blade"><img src="assets/serra.webp" width="440" height="440" loading="lazy" alt="" draggable="false"></div>
     <input id="cutRange" type="range" min="0" max="100" value="50" aria-label="Compare before and after">
   </div>
 </section>
@@ -102,7 +102,7 @@
 </section>
 
 <section class="quote" id="quote" aria-labelledby="h-quote">
-  <div class="coats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="coats" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
   <div class="quote-in">
     <h2 id="h-quote" class="fit"><span>What are we</span><span>building?</span></h2>
     <form id="form" novalidate>
@@ -115,7 +115,7 @@
       <div class="size">
         <label for="sqft">Pull the tape: how big is the space?</label>
         <div class="tape" id="tape">
-          <img class="tape-case" src="assets/trena.webp" width="420" height="382" alt="" draggable="false">
+          <img class="tape-case" src="assets/trena.webp" width="420" height="382" loading="lazy" alt="" draggable="false">
           <div class="tape-run"><div class="tape-blade" id="tapeBlade"><canvas id="tapeInk"></canvas><b class="tape-hook"></b></div></div>
           <input type="range" id="sqft" name="sqft" min="50" max="2000" step="10" value="50">
         </div>
