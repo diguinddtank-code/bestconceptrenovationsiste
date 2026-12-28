@@ -5,6 +5,7 @@
   "buildCommand": "",
   "outputDirectory": "site",
   "redirects": [
-    { "source": "/site/:path*", "destination": "/:path*", "permanent": false }
+    { "source": "/site", "destination": "/", "permanent": false },
+    { "source": "/site/(.*)", "destination": "/$1", "permanent": false }
   ]
 }
